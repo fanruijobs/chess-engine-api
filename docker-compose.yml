@@ -1,0 +1,16 @@
+services:
+  chess-engine-api:
+    build:
+      context: .
+    container_name: chess-engine-api
+    environment:
+      ENGINE_PATH: /usr/games/stockfish
+    ports:
+      - "8888:8888"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8888/health-check || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

@@ -1,0 +1,1 @@
+"""Chess engine API package."""
